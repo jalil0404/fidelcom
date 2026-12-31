@@ -253,3 +253,11 @@ html .signature .hero>img.heroimg{position:static;grid-area:1/2;z-index:auto;ali
 @media(max-width:500px){.signature .activities-grid{grid-template-columns:1fr;gap:0}.signature .activity{position:relative;padding-inline:2.4rem 1.8rem}.signature .activity:before,.signature .activity:after{position:absolute;top:1.45rem;margin:0}.signature .activity:before{inset-inline-start:0}.signature .activity:after{inset-inline-end:0}}
 
 }
+
+.office-map{padding-bottom:clamp(2rem,4vw,4rem)}
+.office-map figcaption{display:flex;align-items:center;justify-content:space-between;gap:.8rem 2rem;flex-wrap:wrap;padding:1.2rem 0;border-top:1px solid #ffffff42}
+.office-map strong{display:flex;align-items:center;gap:.7rem;font-size:1.15rem}
+.office-map svg,.office-map a{color:var(--gold)}
+.office-map a{text-decoration:underline;text-underline-offset:.25rem}
+.office-map iframe{display:block;width:100%;height:clamp(320px,32vw,460px);border:0;background:#edf3f6}
+@media print{.office-map{display:none}}
