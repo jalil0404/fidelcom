@@ -1,4 +1,5 @@
 (() => {
+  const reviewsURL = new URL('avis-google.json', document.currentScript.src);
   const section = document.querySelector('#avis');
   if (!section) return;
   const labels = {
@@ -24,7 +25,7 @@
     return item;
   }
   async function render() {
-    const response = await fetch('avis-google.json', {cache:'no-cache'});
+    const response = await fetch(reviewsURL, {cache:'no-cache'});
     if (!response.ok) return;
     const reviews = selectReviews(await response.json());
     if (!reviews.length) return;
