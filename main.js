@@ -34,7 +34,7 @@ try { preferStill = localStorage.getItem('fidelcom-reduce') === '1'; } catch {}
 const isStill = () => systemReduce.matches || preferStill;
 const unit = n => Math.min(1,Math.max(0,n));
 function play(target,frames,duration,delay=0){
-  if (isStill() || typeof target.animate !== 'function') return null;
+  if (!target || isStill() || typeof target.animate !== 'function') return null;
   const animation = target.animate(frames,{duration,delay,easing:DIALOG_EASE,fill:'backwards'});
   if(!animation.finished) return null;
   playing.add(animation);
@@ -60,7 +60,7 @@ listenMedia(systemReduce,applyMotion);
 
 
 const engraved=one('.engraving');
-const portrait=one('.firm .portrait');
+
 function syncFrame(){
   if(!engraved)return;
   if(isStill()) {engraved.style.removeProperty('transform');return;}
@@ -212,8 +212,6 @@ function service(index,scroll){
     panels[i].hidden=i!==index;
     b.setAttribute('aria-pressed',String(i===index));
   });
-  const image=one('img',panels[index]);
-  play(image,[{opacity:.15,clipPath:'inset(0 15% 0 0)'},{opacity:1,clipPath:'inset(0)'}],460);
   play(one('div',panels[index]),[{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],340);
   if(scroll)one('.dock').scrollIntoView({block:'start',behavior:isStill()?'instant':'smooth'});
 }
