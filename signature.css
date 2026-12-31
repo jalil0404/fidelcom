@@ -248,3 +248,25 @@ progress{accent-color:var(--accent);width:100%;height:.65rem;flex:1}
 .office-map a{text-decoration:underline;text-underline-offset:.25rem}
 .office-map iframe{display:block;width:100%;height:clamp(320px,32vw,460px);border:0;background:var(--tint)}
 @media print{.office-map{display:none}}
+
+@media screen{
+.signature #contact{background:#0029db;color:white}
+#contact .reach{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.75rem 5%;padding-block:clamp(2rem,4vw,4rem);align-items:start}
+#contact .reach>div{grid-column:1}
+#contact .reach h2{font-size:clamp(2.15rem,3.3vw,3.55rem)}
+#contact .reach h3{margin:0 0 .45rem;color:white}
+#contact .reach .whatsapp,#contact .quick{color:white}
+#plan{grid-column:2;grid-row:1/4;align-self:stretch;display:flex;flex-direction:column;margin:0;padding:0;background:#061c65;min-width:0;scroll-margin-top:calc(var(--bar,5rem) + 1rem)}
+#plan figcaption{padding:1rem 1.25rem;border:0}
+#plan iframe{flex:1;min-height:360px;width:100%;display:block}
+.signature dialog .wa-book{background:#0029db;color:white;margin-bottom:.75rem}
+.signature dialog .call .btn{background:#061c65}
+.signature dialog .show-map{display:block;color:#0029db;margin-top:1rem;text-decoration:underline}
+@media(max-width:850px){
+#contact .reach{grid-template-columns:100%;gap:1.25rem}
+#plan{grid-column:1;grid-row:2}
+#plan iframe{height:clamp(265px,40svh,380px);flex:none;min-height:265px}
+#plan figcaption{gap:.5rem;padding:.8rem 1rem}
+#contact .number{margin:.75rem 0}
+#contact .reach .whatsapp{margin:1rem 0 .5rem}
+}}
