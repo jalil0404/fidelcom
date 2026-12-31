@@ -1,0 +1,48 @@
+
+.signature .hero .overseas{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.55rem;padding:.65rem 0;border-top:1px solid #ffffff66;color:white;font-size:1.04rem;line-height:1.5}
+.overseas span{color:var(--gold);font-size:1.35rem}
+.overseas:hover{text-decoration:underline;text-underline-offset:.32rem}
+.invest-lead{background:var(--night);color:white}
+.invest-grid,.project-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:6%;align-items:center;padding-block:clamp(3rem,5vw,6rem)}
+.signature .invest-lead h1{font-size:clamp(3.2rem,5.35vw,5.8rem);line-height:1.04;text-wrap:balance}
+.invest-lead p,.project-layout p,.invest-steps p,.invest-case p,.project-card li{font-size:clamp(1rem,1.22vw,1.14rem);line-height:1.68}
+.invest-lead h1+p,.invest-steps p,.invest-case p,.project-card p,.project-card ul{margin-top:1.2rem}
+.invest-lead .btn,.invest-case .btn{background:var(--gold);color:var(--night);margin-top:1.6rem}
+.office-time{padding:1.8rem 0;border-block:1px solid #fffc}
+.office-time .line{display:inline-block;margin-top:1rem}
+.invest-lead .office-time .line{color:var(--gold)}
+.timezones{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-bottom:1.55rem}
+.timezones bdi{display:block;color:white;font-size:clamp(1.15rem,1.7vw,1.6rem);font-variant-numeric:tabular-nums}
+.timezones span{color:var(--gold);font-size:.92rem}
+.project-layout{align-items:start;grid-template-columns:minmax(0,40fr) minmax(0,54fr)}
+.signature .project-layout h2,.signature .invest-steps h2,.signature .invest-case h2,.signature .invest-qa h2{font-size:clamp(2.35rem,3.8vw,4.4rem)}
+.signature .project-layout h2,.signature .invest-steps h2,.project-card h3{color:var(--accent)}
+.project-layout h2+p{margin:1rem 0 1.75rem}
+.project-picker button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:start;font-size:1.1rem;gap:.5rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.project-picker button:last-child{border-bottom:1px solid var(--rule)}
+.project-picker button[aria-pressed=true]{color:var(--accent);font-weight:bold}
+.project-picker button[aria-pressed=true]:after{content:"→";font-size:1.35rem}
+[dir=rtl] .project-picker button[aria-pressed=true]:after{content:"←"}
+.project-card{padding:clamp(1.4rem,3vw,3rem);background:var(--paper);border-top:3px solid var(--gold)}
+.project-card h3{font-size:clamp(2rem,3vw,3rem)}
+.project-card ul{padding:0;padding-inline-start:1.3rem;list-style:disc}
+.project-card li{display:list-item;margin-block:.6rem}
+.project-card li::marker{color:var(--warm)}
+.project-card .actions,.invest-steps .actions{margin-top:1.65rem}
+.project-layout small{display:block;margin-top:1rem;line-height:1.55;color:#425274}
+.invest-steps{border-top:1px solid var(--rule);padding-block:clamp(2.6rem,5vw,5rem)}
+.invest-steps h3{margin-top:2rem;color:var(--night);font-size:2rem}
+.invest-case{background:var(--night);color:white}
+.invest-case .invest-grid{grid-template-columns:1fr 1.25fr}
+.invest-case .invest-grid p{margin:0}
+.invest-qa .line{display:block;margin-top:.85rem}
+[dir=rtl] .signature :is(.invest-lead,.project-layout,.invest-steps,.invest-case,.invest-qa) :is(h1,h2,h3){line-height:1.48;letter-spacing:normal}
+@media(max-width:850px){
+.invest-grid,.project-layout,.invest-case .invest-grid{grid-template-columns:100%;gap:2rem;padding-block:2.6rem}
+.signature .invest-lead h1{font-size:clamp(2.55rem,9vw,4.1rem)}
+.office-time{padding-bottom:0;border-bottom:0}
+.timezones{margin-bottom:1rem}
+.project-picker button{padding-block:.85rem}
+.project-layout h2+p{margin-bottom:1.2rem}
+.signature .hero .overseas{font-size:.97rem;margin-top:1rem}
+}
