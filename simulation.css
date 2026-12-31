@@ -1,0 +1,10 @@
+.delay-test{background:var(--paper);padding:clamp(1.3rem,3vw,2.4rem);margin-block:2rem;border-top:3px solid var(--gold);break-inside:avoid}
+.signature .delay-test h2{font-size:clamp(1.9rem,3vw,2.75rem);margin-bottom:1rem}
+.delay-inputs,.delay-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-block:1.4rem}
+.delay-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+.delay-inputs select{display:block;margin-top:.5rem}
+.delay-test output{display:block;overflow-wrap:anywhere;font-weight:bold;font-size:1.2rem}
+.delay-test [role=alert],.delay-test .negative{color:#992e19}
+.delay-test [role=status]{border-top:1px solid var(--rule);padding-top:1.25rem}
+.delay-test [role=status] h3{font:inherit;font-weight:bold;letter-spacing:normal}
+@media(max-width:680px){.delay-inputs,.delay-values{grid-template-columns:100%;gap:1rem}}

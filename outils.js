@@ -16,13 +16,22 @@ function balances(values) {
     return total;
   });
 }
+function delayReceipt(values, month, amount) {
+  const pos=month*2-1;
+  if (![1,2].includes(month) || amount===null || amount<0 || values.includes(null) || amount>values[pos]) return null;
+  const shifted=values.slice();
+  shifted[pos]-=amount;
+  shifted[pos+2]+=amount;
+  const months=balances(shifted);
+  return {months,first:months.findIndex(n=>n<0),gap:Math.max(0,-Math.min(...months))};
+}
 if(typeof document!=='undefined')(()=>{
  const params=new URLSearchParams(location.search);
  const id=key=>document.getElementById(key);
  const local=document.documentElement.lang;
  const guide=document.querySelector('.article');
  const profile=id('profile');
- const sample=id('sample');
+ const forecast=id('start');
  const reset=document.querySelector('[data-reset]');
  document.querySelectorAll('[data-print]').forEach(btn=>btn.addEventListener('click',()=>window.print()));
  if(profile){
@@ -47,9 +56,10 @@ if(typeof document!=='undefined')(()=>{
    sync();
    window.addEventListener('pageshow',sync);
  }
- if(sample){
+ if(forecast){
    const fmt=new Intl.NumberFormat({fr:'fr-FR',en:'en-GB',ar:'ar-MA'}[local],{style:'currency',currency:'MAD',minimumFractionDigits:0,maximumFractionDigits:2});
    const fields=['start','in1','out1','in2','out2','in3','out3'].map(id);
+   const month=id('late-month'),amount=id('late-value');
    function render(){
      const values=fields.map((el,i)=>{
        const n=centimes(el.value,i===0);
@@ -59,23 +69,37 @@ if(typeof document!=='undefined')(()=>{
      const totals=balances(values);
      const invalid=values.includes(null);
      id('error').hidden=!invalid;
-     document.querySelector('[data-print]').disabled=invalid;
      [...totals,totals[2]].forEach((n,i)=>{
        const out=id(i===3?'total':'end'+(i+1));
        out.textContent=n===null?'—':fmt.format(n/100);
        out.classList.toggle('negative',n!==null && n<0);
      });
+     const late=centimes(amount.value);
+     const result=delayReceipt(values,Number(month.value),late);
+     const badAmount=!invalid && !result;
+     amount.setAttribute('aria-invalid',String(badAmount));
+     id('late-error').hidden=!badAmount;
+     document.querySelector('[data-print]').disabled=invalid||badAmount;
+     id('late-results').hidden=!result || !late;
+     if(!result || !late)return;
+     [0,1,2].forEach(i=>{
+       const out=id('late-'+i);
+       out.textContent=fmt.format(result.months[i]/100);
+       out.classList.toggle('negative',result.months[i]<0);
+     });
+     id('late-cover').hidden=!result.gap;
+     id('late-positive').hidden=!!result.gap;
+     id('late-first').textContent=String(result.first+1);
+     id('late-gap').textContent=fmt.format(result.gap/100);
    }
-   function initialize(useExample){
-     const demo=[20000,15000,27000,18000,14000,24000,16000];
-     fields.forEach((f,i)=>f.value=useExample?String(demo[i]):'');
-     id('sampleinfo').hidden=!useExample;
+   [...fields,amount].forEach(el=>el.addEventListener('input',render));
+   month.addEventListener('change',render);
+   reset.addEventListener('click',()=>{
+     [...fields,amount].forEach(el=>el.value='');
+     month.value='1';
      render();
-   }
-   fields.forEach(el=>el.addEventListener('input',render));
-   sample.addEventListener('click',()=>initialize(true));
-   reset.addEventListener('click',()=>initialize(false));
-   initialize(params.get('exemple')==='riad');
+   });
+   render();
    window.addEventListener('pageshow',render);
  }
  if(guide){
@@ -93,4 +117,4 @@ if(typeof document!=='undefined')(()=>{
    update();
  }
 })();
-if(typeof module!=='undefined')module.exports={centimes,balances};
+if(typeof module!=='undefined')module.exports={centimes,balances,delayReceipt};
