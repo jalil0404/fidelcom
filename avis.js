@@ -2,9 +2,9 @@
   const section = document.querySelector('#avis');
   if (!section) return;
   const labels = {
-    fr: ['Sélection d’avis Google 5 étoiles', 'Avis précédent', 'Avis suivant', '5 étoiles sur 5', 'Lire la suite', 'Réduire'],
-    en: ['Selected 5-star Google reviews', 'Previous review', 'Next review', '5 out of 5 stars', 'Read more', 'Show less'],
-    ar: ['مختارات من تقييمات Google بخمس نجوم', 'التقييم السابق', 'التقييم التالي', 'خمس نجوم من خمس', 'اقرأ المزيد', 'عرض أقل']
+    fr: ['Avis précédent', 'Avis suivant', '5 étoiles sur 5', 'Lire la suite', 'Réduire'],
+    en: ['Previous review', 'Next review', '5 out of 5 stars', 'Read more', 'Show less'],
+    ar: ['التقييم السابق', 'التقييم التالي', 'خمس نجوم من خمس', 'اقرأ المزيد', 'عرض أقل']
   }[document.documentElement.lang];
   function selectReviews(data) {
     const seen = new Set();
@@ -32,24 +32,24 @@
     row.id = 'google-reviews';
     row.tabIndex = 0;
     row.setAttribute('role','region');
-    row.setAttribute('aria-label',labels[0]);
+    row.setAttribute('aria-labelledby','avis-titre');
     const rtl = document.documentElement.dir === 'rtl';
     for (const review of reviews) {
       const card = el('article', '', 'review-card');
       const stars = el('span','★★★★★','review-stars');
       stars.setAttribute('role','img');
-      stars.setAttribute('aria-label',labels[3]);
+      stars.setAttribute('aria-label',labels[2]);
       const quote = el('blockquote',review.text.trim());
       quote.dir='auto';
       const author = el('strong', review.author.trim());
       author.dir='auto';
       card.append(stars,quote);
       if (review.text.length>260) {
-        const more=el('button',labels[4],'line');
+        const more=el('button',labels[3],'line');
         let expanded=false;
         const update=()=>{
           quote.textContent=expanded ? review.text : Array.from(review.text).slice(0,240).join('').trimEnd()+'…';
-          more.textContent=labels[expanded?5:4];
+          more.textContent=labels[expanded?4:3];
           more.setAttribute('aria-expanded',String(expanded));
         };
         more.onclick=()=>{ expanded=!expanded; update(); };
@@ -66,12 +66,11 @@
     const next = el('button',rtl?'←':'→');
     [prev,next].forEach((button,i)=>{
       button.setAttribute('aria-controls',row.id);
-      button.setAttribute('aria-label',labels[i+1]);
+      button.setAttribute('aria-label',labels[i]);
       button.onclick=()=>row.scrollBy({left:(rtl?-1:1)*(i?1:-1)*(row.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     });
     nav.append(prev,next);
     const wrap=section.querySelector('.wrap');
-    section.querySelector('h2').textContent=labels[0];
     wrap.append(row,nav);
     function sync(){
       const max=row.scrollWidth-row.clientWidth;
