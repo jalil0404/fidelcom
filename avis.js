@@ -56,7 +56,9 @@
         update();
         card.append(more);
       }
-      card.append(author,el('small','Google'));
+      quote.lang='fr';
+      const source = review.excerpt ? {fr:'Google · Extrait',en:'Google · Excerpt',ar:'Google · مقتطف'}[document.documentElement.lang] : 'Google';
+      card.append(author,el('small',source));
       row.append(card);
     }
     const nav = el('div','','review-nav');

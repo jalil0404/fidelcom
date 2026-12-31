@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "author": "CORDIER Alexis",
+    "rating": 5,
+    "text": "Un contact aisé doublé d'un vrai professionnalisme !"
+  },
+  {
+    "author": "Riad le Mogador Maison d’hôtes",
+    "rating": 5,
+    "text": "Si vous cherchez une comptable professionnelle à l’écoute de ses clients qui ne compte pas ses heures pour vous sortir des situations les plus complexe…",
+    "excerpt": true
+  },
+  {
+    "author": "Mehdi - Votre expert immobilier à Ess…",
+    "rating": 5,
+    "text": "Merci à Mme Bouchra et toute son équipe pour ses précieux conseils, ses compétences et surtout sa réactivité. Très satisfait de ses services…",
+    "excerpt": true
+  },
+  {
+    "author": "Alice et Yannis Dioury",
+    "rating": 5,
+    "text": "A l’écoute, présente, super équipe!\nJ’aurai mis 6 étoiles, si cela était possible!🤗"
+  },
+  {
+    "author": "barbara ries",
+    "rating": 5,
+    "text": "En tant que Suissesse récemment installée au Maroc, …",
+    "excerpt": true
+  }
+]
