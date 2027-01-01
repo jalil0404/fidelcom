@@ -1,10 +1,11 @@
-.fc-method h2{margin-block:1rem 2.4rem;max-width:23ch}
+.fc-method h2{margin-block:1rem 2.4rem;max-width:100%;text-wrap:balance}
 .fc-method ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,4vw,4rem);list-style:none;padding:0;margin:0}
-.fc-method li{border-top:1px solid #8097a8;padding-block:1.3rem}
+.fc-method ol > li{display:block;min-width:0;border-top:1px solid #8097a8;padding-block:1.3rem}
 .fc-method li span{color:var(--warm);font-size:.95rem;font-weight:700}
-.fc-method h3{margin-block:1rem;font-size:clamp(1.8rem,2.4vw,2.6rem);line-height:1.2}
+.fc-method h3{margin-block:.65rem .8rem;text-wrap:balance;font-size:clamp(1.4rem,2vw,2rem);line-height:1.2}
 .fc-method p{line-height:1.65}
 .fc-menu,.signature .story .actions{display:flex;flex-wrap:wrap;gap:1.35rem;align-items:center;margin-top:1.6rem}
 .fc-menu{flex-direction:column;align-items:start}
 @media(min-width:781px){.signature .journal .features{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:780px){.fc-method ol{grid-template-columns:1fr;gap:.45rem}.fc-method li{padding-block:1rem}.signature .story .actions{display:flex}}
+@media(max-width:1024px){.fc-method ol{grid-template-columns:minmax(0,1fr);gap:.45rem}.fc-method ol > li{padding-block:1rem}}
+@media(max-width:780px){.signature .story .actions{display:flex}}
