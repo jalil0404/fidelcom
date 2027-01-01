@@ -229,3 +229,36 @@ html[dir=rtl] body.signature{--display:Noto,sans-serif;--face:Noto,sans-serif}
 .signature .invest-lead h1{font-size:clamp(2rem,4.35vw,4.1rem);line-height:1.2}
 [dir=rtl] .signature .invest-lead h1{line-height:1.55}
 @media(min-width:741px) and (max-width:960px){.signature .head .tools .contact{font-size:14px}}
+
+/* Keep progress controls on the photograph, including the stacked layout. */
+.v14-deck:before{inset:auto 0 0;background:linear-gradient(transparent,#0007)}
+.v14-indicators{inset:auto 1.94% 3px}
+.v14-hit{top:0;bottom:47px}
+@media(max-width:700px){
+ .v14-deck:before{inset:calc(var(--pic) - 42px) 0 auto;border-radius:0 0 7px 7px}
+ .v14-indicators{inset:calc(var(--pic) - 40px) 3.4% auto}
+ .v14-hit{top:0;bottom:auto}
+}
+#appointment{background:white;box-shadow:0 24px 80px #06183240;max-height:94dvh;overflow:auto}
+#appointment::backdrop{background:#071d3c80;backdrop-filter:blur(5px)}
+#appointment .booking{padding:30px clamp(18px,4vw,32px) calc(20px + env(safe-area-inset-bottom));text-align:start}
+#appointment .dismiss{top:14px;inset-inline-end:12px;background:#f2f5fa;color:#102747}
+#appointment .calendar{display:none}
+#appointment #book-title{color:#102747;font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 10px;max-width:calc(100% - 42px)}
+#appointment .booking p{font-size:15px;line-height:1.45;color:#455770}
+#appointment .fc-request{gap:12px;margin:18px 0 10px}
+#appointment .fc-request label{font-size:14px}
+#appointment :is(input,select){border-radius:10px;border-color:#c5cfdd;min-height:48px;color:#102747;padding:10px 12px;font:400 16px/1.3 DM,Arial,sans-serif}
+#appointment .slots{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:13px;color:#455770;margin:10px 0 18px}
+#appointment .channels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#appointment .channels a{display:flex!important;align-items:center;justify-content:center;margin:0!important;border-radius:12px;min-height:48px;padding:8px;font-size:15px;font-weight:700;text-decoration:none;width:100%;background:#102747;color:white}
+#appointment .channels .fc-mail{background:#edf3fd;color:#103886}
+#appointment .channels a:hover{background:#123fc0;color:white}
+#appointment .call{justify-content:center;margin:12px 0 0}
+#appointment .call .btn{background:transparent;color:#102747;min-height:44px;padding:6px;font-size:16px}
+#appointment #copy{background:#f2f5fa}
+#appointment #status:empty{display:none}
+#appointment .location{border-top:1px solid #dfe5ec;margin-top:12px;font-size:14px}
+#appointment .location summary{cursor:pointer;padding:14px 0 4px;font-weight:600;color:#123875}
+#appointment .location address{border:none;margin:8px 0;padding:0}
+#appointment .location a{display:inline-flex;margin:6px 0;margin-inline-end:18px}
